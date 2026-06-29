@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 
 const courses = [
   {
-    title: "Banco de Dados",
-    professor: "Prof. Ronaldo Celso Messias Correia",
-    location: "Presidente Prudente",
+    title: "Análise e Projeto de Algoritmos",
+    professor: "Prof. Geraldo Francisco Donegá Zafalon",
+    location: "São José do Rio Preto",
     description: "Aluno especial Unesp",
   },
   {
@@ -15,6 +15,13 @@ const courses = [
     location: "Rio Claro",
     description: "Aluno especial Unesp",
   },
+  {
+    title: "Banco de Dados",
+    professor: "Prof. Ronaldo Celso Messias Correia",
+    location: "Presidente Prudente",
+    description: "Aluno especial Unesp",
+  },
+
   {
     title: "Bacharelado em Sistemas de Informação",
     professor: "Unilins",
