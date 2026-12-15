@@ -65,17 +65,18 @@ const experiences = [
   },
 ];
 
+// Da mais recente para a mais antiga.
 const unespCourses = [
+  {
+    title: "Aprendizado de Máquina",
+    prof: "Prof. João Paulo Papa",
+    status: "em andamento",
+  },
   {
     title: "Análise e Projeto de Algoritmos",
     work: { label: "trabalho: simplificação de rotas GPS", href: "#rotas-gps" },
     prof: "Prof. Geraldo Francisco Donegá Zafalon",
     campus: "São José do Rio Preto",
-  },
-  {
-    title: "Arquitetura de Software: Teoria e Prática",
-    prof: "Prof. Frank José Affonso",
-    campus: "Rio Claro",
   },
   {
     title: "Banco de Dados",
@@ -84,9 +85,9 @@ const unespCourses = [
     campus: "Presidente Prudente",
   },
   {
-    title: "Aprendizado de Máquina",
-    prof: "Prof. João Paulo Papa",
-    status: "em andamento",
+    title: "Arquitetura de Software: Teoria e Prática",
+    prof: "Prof. Frank José Affonso",
+    campus: "Rio Claro",
   },
 ];
 
