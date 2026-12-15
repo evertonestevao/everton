@@ -1,12 +1,23 @@
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+});
 
-export const metadata = {
-  title: "Everton Estevão | Desenvolvedor Web",
-  description: "Arquitetura escalável e pesquisa aplicada",
+export const metadata: Metadata = {
+  title: "Everton Estevão — Sistemas de Informação e pesquisa aplicada",
+  description:
+    "Arquitetura escalável e pesquisa aplicada: IoT, monitoramento em tempo real e arquitetura de software.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbfaf7",
 };
 
 export default function RootLayout({
@@ -15,10 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={cn("font-sans", geist.variable)}>
-      <body className="min-h-screen bg-[#0A0A0F] text-zinc-100">
-        {children}
-      </body>
+    <html
+      lang="pt-BR"
+      className={cn("font-sans", geist.variable, newsreader.variable)}
+    >
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }

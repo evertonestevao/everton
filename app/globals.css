@@ -132,6 +132,111 @@ html {
   }
 }
 
+/* ---------- Página acadêmica ---------- */
+:root {
+  --paper: #fbfaf7;
+  --ink: #1b1b1a;
+  --ink-soft: #4a4946;
+  --ink-faint: #6b6965;
+  --rule: #e3e0d9;
+  --accent: #1f4a7a; /* azul-tinta: única cor de destaque */
+}
+
+.acad {
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+.acad .serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.acad a.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: text-decoration-color 0.15s;
+}
+.acad a.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.acad :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Diagrama de fluxo: vertical no celular, horizontal no desktop */
+.acad .flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.acad .flow > li {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: #fff;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.acad .flow > li small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+.acad .flow > li.dashed {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+.acad .flow > li + li {
+  margin-top: 1.6rem;
+}
+.acad .flow > li + li::before {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  top: -1.55rem;
+  transform: translateX(-50%);
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+@media (min-width: 768px) {
+  .acad .flow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .acad .flow > li {
+    flex: 1 1 0;
+  }
+  .acad .flow > li + li {
+    margin-top: 0;
+    margin-left: 1.6rem;
+  }
+  .acad .flow > li + li::before {
+    content: "→";
+    left: -1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @layer utilities {
   .landing-hero {
     background: linear-gradient(180deg, #f7f3ed 0%, #ffffff 100%);
