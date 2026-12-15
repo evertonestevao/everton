@@ -321,7 +321,7 @@ export default function Home() {
                 </table>
                 <p className="mt-4">
                   <a href="/trabalhos/simplificacao-rotas-gps-algoritmos-gulosos.pdf" className="link">
-                    Ler o trabalho completo (PDF, 12 p.)
+                    Ler o texto completo (PDF, 12 p.)
                   </a>
                 </p>
               </CaseRow>
@@ -341,15 +341,16 @@ export default function Home() {
               Sistema de Rastreamento Urbano
             </h3>
             <p className="mt-2 text-sm text-[var(--ink-faint)]">
-              Next.js · Node.js · Traccar · Leaflet · API REST · WebSocket
+              Projeto pessoal (protótipo) · rastreador GT06 · Traccar · Node.js ·
+              WebSocket · Next.js · Leaflet
             </p>
 
             <figure className="my-8">
               <ol className="flow" aria-label="Arquitetura do sistema de rastreamento, do veículo até a interface">
-                <li>Rastreador GPS<small>instalado no veículo</small></li>
-                <li>Traccar<small>ingestão das posições</small></li>
-                <li>API Node.js<small>REST + WebSocket</small></li>
-                <li>Next.js + Leaflet<small>mapa e histórico</small></li>
+                <li>Rastreador GT06<small>no veículo, via chip celular</small></li>
+                <li>Traccar<small>recebe e registra posições</small></li>
+                <li>Backend Node.js<small>API/webhook → WebSocket</small></li>
+                <li>Next.js + Leaflet<small>mapa e status em tempo real</small></li>
               </ol>
               <figcaption className="mt-3 text-xs text-[var(--ink-faint)]">
                 Fig. 2 — Fluxo dos dados, do dispositivo físico até a interface.
@@ -359,26 +360,60 @@ export default function Home() {
             <dl className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
               <CaseRow label="Problema">
                 Monitorar veículos em tempo real num cenário urbano, com visualização
-                geográfica, acompanhamento de rotas e análise operacional.
+                geográfica, acompanhamento de rotas e análise operacional. Meu
+                objetivo era entender, na prática, o fluxo de comunicação entre um
+                dispositivo IoT e o software, e testar a integração, a
+                confiabilidade dos dados e a visualização em tempo real.
               </CaseRow>
               <CaseRow label="Solução">
-                Uma aplicação web que recebe os dados de GPS enviados por um
-                rastreador físico (IoT) instalado em veículo, mostra a posição no mapa
-                em tempo real e permite analisar o histórico de rotas.
+                Um rastreador GPS GT06, instalado em veículo, envia posição e status
+                pela rede celular para o Traccar, plataforma open-source de
+                rastreamento. Um backend em Node.js recebe esses dados por API ou
+                webhook, organiza posição, status e horário e os envia ao front-end.
+                No front-end, um mapa em Leaflet mostra os veículos em tempo real,
+                com cores por status (ativo, inativo, offline), filtros e histórico
+                de rotas.
               </CaseRow>
               <CaseRow label="Decisões técnicas">
                 <ul className="list-disc space-y-1 pl-5">
-                  <li>Ingestão dos dados GPS pelo servidor Traccar, integrado à aplicação.</li>
-                  <li>Backend em Node.js com API REST e atualização em tempo real via WebSocket.</li>
-                  <li>Visualização geográfica com Leaflet no front-end em Next.js.</li>
+                  <li>
+                    Traccar como camada de ingestão: é open-source, sem limitação de
+                    licença, e oferece APIs e webhooks para integração. Validei o
+                    dispositivo primeiro no Traccar Demo e só depois integrei o backend.
+                  </li>
+                  <li>
+                    WebSocket em vez de consultas periódicas (polling), para que o
+                    mapa se atualize com mais fluidez.
+                  </li>
+                  <li>
+                    Dados também disponíveis de forma estruturada, para consultas
+                    históricas e filtragens.
+                  </li>
                 </ul>
               </CaseRow>
               <CaseRow label="Resultado">
-                Sistema funcionando com dados de um rastreador real, em cenário
-                operacional urbano.{" "}
-                <a href="https://evertonrastreamento.vercel.app" className="link">
-                  Ver demonstração
-                </a>
+                <p>
+                  Protótipo funcional, validado ponta a ponta com um rastreador real.
+                  Os principais desafios foram o dispositivo que nem sempre aparecia
+                  online, o que exigiu ajustes de configuração e atenção à rede, e a
+                  diferença de horário entre o servidor e o dispositivo, que precisou
+                  ser corrigida para exibir os dados corretamente.
+                </p>
+                <p className="mt-4">
+                  <a href="/trabalhos/rastreamento-veicular-iot-traccar.pdf" className="link">
+                    Ler o texto completo (PDF, 5 p.)
+                  </a>
+                  <span className="mx-2 text-[var(--ink-faint)]">·</span>
+                  <a
+                    href="https://evertonrastreamento.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link"
+                  >
+                    Ver demonstração<span aria-hidden> ↗</span>
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </p>
               </CaseRow>
               <CaseRow label="Pergunta em aberto">
                 <em className="serif text-[1.05rem] text-[var(--ink)]">
