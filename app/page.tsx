@@ -403,16 +403,6 @@ export default function Home() {
                   <a href="/trabalhos/rastreamento-veicular-iot-traccar.pdf" className="link">
                     Ler o texto completo (PDF, 5 p.)
                   </a>
-                  <span className="mx-2 text-[var(--ink-faint)]">·</span>
-                  <a
-                    href="https://evertonrastreamento.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link"
-                  >
-                    Ver demonstração<span aria-hidden> ↗</span>
-                    <span className="sr-only"> (abre em nova aba)</span>
-                  </a>
                 </p>
               </CaseRow>
               <CaseRow label="Pergunta em aberto">
