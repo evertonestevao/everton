@@ -79,6 +79,7 @@ const unespCourses = [
   },
   {
     title: "Banco de Dados",
+    work: { label: "trabalho: sistema de rastreamento urbano", href: "#rastreamento" },
     prof: "Prof. Ronaldo Celso Messias Correia",
     campus: "Presidente Prudente",
   },
@@ -341,8 +342,9 @@ export default function Home() {
               Sistema de Rastreamento Urbano
             </h3>
             <p className="mt-2 text-sm text-[var(--ink-faint)]">
-              Projeto pessoal (protótipo) · rastreador GT06 · Traccar · Node.js ·
-              WebSocket · Next.js · Leaflet
+              Trabalho da disciplina Banco de Dados (Unesp, aluno especial) ·
+              protótipo · rastreador GT06 · Traccar · Node.js · WebSocket · Next.js ·
+              Leaflet
             </p>
 
             <figure className="my-8">
