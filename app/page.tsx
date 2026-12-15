@@ -68,6 +68,7 @@ const experiences = [
 const unespCourses = [
   {
     title: "Análise e Projeto de Algoritmos",
+    work: { label: "trabalho: simplificação de rotas GPS", href: "#rotas-gps" },
     prof: "Prof. Geraldo Francisco Donegá Zafalon",
     campus: "São José do Rio Preto",
   },
@@ -132,7 +133,7 @@ export default function Home() {
         <span className="serif text-base">E. Estevão</span>
         <ul className="flex gap-5 text-[var(--ink-soft)]">
           <li className="hidden sm:block"><a href="#pesquisa" className="hover:text-[var(--accent)]">Pesquisa</a></li>
-          <li><a href="#projetos" className="hover:text-[var(--accent)]">Projeto</a></li>
+          <li><a href="#projetos" className="hover:text-[var(--accent)]">Projetos</a></li>
           <li><a href="#trajetoria" className="hover:text-[var(--accent)]">Trajetória</a></li>
           <li><a href="#contato" className="hover:text-[var(--accent)]">Contato</a></li>
         </ul>
@@ -185,17 +186,19 @@ export default function Home() {
           <ol className="space-y-12">
             <li>
               <h3 className="serif text-xl font-medium">
-                IoT e monitoramento em tempo real
+                IoT, trajetórias GPS e monitoramento em tempo real
               </h3>
               <p className="mt-3 leading-relaxed text-[var(--ink-soft)]">
                 Integrei um rastreador GPS físico, instalado em um veículo, a uma
-                aplicação web de monitoramento urbano. Quero estudar a confiabilidade
-                dos dados que vêm de dispositivos conectados (mensagens perdidas,
-                atrasadas ou fora de ordem) e o efeito disso no que o usuário vê e
-                analisa.
+                aplicação web de monitoramento urbano e desenvolvi um pipeline para
+                limpar e simplificar rotas GPS urbanas. Quero estudar a qualidade e
+                o volume dos dados que vêm de dispositivos conectados (ruído,
+                redundância, mensagens perdidas ou fora de ordem) e como tratá-los
+                sem distorcer o que o usuário vê e analisa.
               </p>
               <p className="mt-3 text-sm text-[var(--ink-faint)]">
-                Ligado a: <a href="#rastreamento" className="link">Sistema de Rastreamento Urbano</a>
+                Ligado a: <a href="#rotas-gps" className="link">Simplificação de rotas GPS</a>{" "}
+                · <a href="#rastreamento" className="link">Sistema de Rastreamento Urbano</a>
               </p>
             </li>
 
@@ -218,9 +221,120 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* ③ Projeto como estudo de caso */}
+        {/* ③ Projetos e trabalhos como estudos de caso */}
         <section aria-labelledby="projetos" className="pb-24">
-          <SectionTitle id="projetos" n="02">Projeto</SectionTitle>
+          <SectionTitle id="projetos" n="02">Projetos e trabalhos</SectionTitle>
+
+          <article aria-labelledby="rotas-gps" className="pb-20">
+            <h3 id="rotas-gps" className="serif text-2xl font-medium">
+              Simplificação de rotas GPS utilizando algoritmos gulosos
+            </h3>
+            <p className="mt-2 text-sm text-[var(--ink-faint)]">
+              Trabalho da disciplina Análise e Projeto de Algoritmos (Unesp, aluno
+              especial) · TypeScript · React Native · Supabase/PostgreSQL · OSRM
+            </p>
+
+            <figure className="my-8">
+              <ol className="flow" aria-label="Pipeline de processamento das rotas GPS, da captura à simplificação">
+                <li>Captura<small>app móvel, a cada 5 s</small></li>
+                <li>Filtro de precisão<small>descarta &gt; 20 m</small></li>
+                <li>Distância mínima<small>remove pontos sobrepostos</small></li>
+                <li>Centralização<small>map matching (OSRM)</small></li>
+                <li>Simplificação gulosa<small>tolerância angular</small></li>
+              </ol>
+              <figcaption className="mt-3 text-xs text-[var(--ink-faint)]">
+                Fig. 1 — Pipeline de pré-processamento e simplificação; cada etapa depende da anterior.
+              </figcaption>
+            </figure>
+
+            <dl className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+              <CaseRow label="Problema">
+                Veículos de rotas urbanas recorrentes (ônibus de linha, coleta de
+                resíduos, transporte escolar) geram milhares de pontos GPS por
+                trajeto. Boa parte deles é redundante, principalmente nos trechos
+                retos, e as oscilações do sinal criam desvios laterais e falsas
+                curvas. Tudo isso aumenta o armazenamento, o tráfego de dados e o
+                custo de renderização dos mapas.
+              </CaseRow>
+              <CaseRow label="Solução">
+                Construí um sistema de captura (aplicativo em React Native e
+                plataforma web) e um pipeline que limpa a rota antes de
+                simplificá-la. Primeiro filtra os pontos por precisão e por
+                distância mínima. Depois aproxima os pontos do eixo da via com map
+                matching. Por fim, um algoritmo guloso decide, a cada três pontos
+                consecutivos, se o ponto do meio muda a direção do trajeto o
+                suficiente para ser mantido.
+              </CaseRow>
+              <CaseRow label="Decisões técnicas">
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    Critério local: o ângulo entre os vetores AB e BC (produto
+                    escalar). O ponto B só é mantido se o ângulo passar da tolerância.
+                  </li>
+                  <li>
+                    Uma única passagem pela rota, O(n). O primeiro e o último ponto
+                    são sempre preservados.
+                  </li>
+                  <li>
+                    Pré-processamento antes da simplificação: sem a centralização na
+                    via, as oscilações laterais geravam falsas curvas e reduziam a
+                    remoção de pontos.
+                  </li>
+                  <li>Tolerância de 7°, escolhida após testar 3°, 5°, 7° e 10°.</li>
+                </ul>
+              </CaseRow>
+              <CaseRow label="Resultado">
+                <p>
+                  Em uma rota urbana real de 816 pontos, a configuração de 7° manteve
+                  315 pontos (redução de 61,4%), preservando curvas, cruzamentos e
+                  mudanças de direção. O tamanho da rota caiu de 106,06 KB para
+                  40,89 KB, e o tempo de renderização caiu de 36,6 ms para 8,5 ms.
+                </p>
+                <table className="mt-4 w-full max-w-sm text-sm tabular-nums">
+                  <caption className="mb-2 text-left text-xs text-[var(--ink-faint)]">
+                    Efeito da tolerância angular na rota de 816 pontos
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-[var(--ink)] text-left">
+                      <th scope="col" className="py-1 pr-4 font-medium">Tolerância</th>
+                      <th scope="col" className="py-1 pr-4 text-right font-medium">Pontos</th>
+                      <th scope="col" className="py-1 text-right font-medium">Redução</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["3°", 351, "57,0%"],
+                      ["5°", 335, "58,9%"],
+                      ["7°", 315, "61,4%"],
+                      ["10°", 290, "64,5%"],
+                    ].map(([t, p, r]) => (
+                      <tr
+                        key={t}
+                        className={`border-b border-[var(--rule)] ${t === "7°" ? "font-medium text-[var(--ink)]" : ""}`}
+                      >
+                        <td className="py-1 pr-4">{t}{t === "7°" && <span className="ml-2 text-xs text-[var(--accent)]">adotada</span>}</td>
+                        <td className="py-1 pr-4 text-right">{p}</td>
+                        <td className="py-1 text-right">{r}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-4">
+                  <a href="/trabalhos/simplificacao-rotas-gps-algoritmos-gulosos.pdf" className="link">
+                    Ler o trabalho completo (PDF, 12 p.)
+                  </a>
+                </p>
+              </CaseRow>
+              <CaseRow label="Pergunta em aberto">
+                <em className="serif text-[1.05rem] text-[var(--ink)]">
+                  Uma tolerância angular adaptativa, que se ajuste às
+                  características locais da rota, evitaria perder curvas suaves? E
+                  como essa abordagem se compara a Douglas-Peucker e a
+                  Visvalingam-Whyatt em redução e fidelidade?
+                </em>
+              </CaseRow>
+            </dl>
+          </article>
 
           <article aria-labelledby="rastreamento">
             <h3 id="rastreamento" className="serif text-2xl font-medium">
@@ -238,7 +352,7 @@ export default function Home() {
                 <li>Next.js + Leaflet<small>mapa e histórico</small></li>
               </ol>
               <figcaption className="mt-3 text-xs text-[var(--ink-faint)]">
-                Fig. 1 — Fluxo dos dados, do dispositivo físico até a interface.
+                Fig. 2 — Fluxo dos dados, do dispositivo físico até a interface.
               </figcaption>
             </figure>
 
@@ -304,6 +418,11 @@ export default function Home() {
                       {unespCourses.map((c) => (
                         <li key={c.title}>
                           {c.title}
+                          {c.work && (
+                            <a href={c.work.href} className="link ml-2 text-sm">
+                              {c.work.label}
+                            </a>
+                          )}
                           {c.status && (
                             <span className="ml-2 border border-[var(--accent)] px-1.5 py-px text-xs text-[var(--accent)]">
                               {c.status}
